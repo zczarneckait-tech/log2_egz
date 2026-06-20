@@ -1,0 +1,1011 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pl"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Kartoteka · Logika II&lt;/title&gt;</p>
+<p class="p1">&lt;meta name="description" content="Fiszki z metalogiki — pytania teoretyczne T1–T8, kurs Logika II."&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg:#16271f;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg-deep:#102019;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg-panel:#1d3228;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--chalk:#eef0e2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--chalk-dim:#a9b8ac;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card:#f3ecd9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card-edge:#e0d4b4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card-shadow:#0a1410;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ink:#2a2a20;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ink-dim:#6b6a55;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--rule-blue:#7e93b6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--margin-red:#a8473b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--stamp:#b6803a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--chalk-yellow:#dfbd66;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--focus:#dfbd66;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ok-green:#7fae84;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--radius-card:6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box;}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html{-webkit-text-size-adjust:100%;}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height:100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>radial-gradient(ellipse at 20% -10%, rgba(255,255,255,0.05), transparent 45%),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>radial-gradient(ellipse at 90% 110%, rgba(0,0,0,0.25), transparent 50%),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'Source Serif 4', Georgia, serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* faint chalk dust texture */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body::before{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content:"";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0.5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mix-blend-mode:overlay;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chalk-doodles{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chalk-doodles span{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0.05;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width:880px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:48px 20px 64px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---------- header ---------- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.page-header{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:34px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.eyebrow{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.22em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform:uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 0 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h1{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'Fraunces', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:clamp(28px, 5vw, 44px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height:1.08;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 0 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:-0.01em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h1 .amp{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-style:italic;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:0 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.subtitle{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-style:italic;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---------- filters ---------- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.filters{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:30px 0 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.03em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid rgba(238,240,226,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:7px 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:border-color .15s, color .15s, background .15s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip:hover{ color:var(--chalk); border-color:rgba(238,240,226,0.55); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip.active{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--chalk-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color:var(--chalk-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#1d1a0c;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:500;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip .count{ opacity:0.65; margin-left:4px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip.active .count{ opacity:0.55; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---------- status row ---------- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.status-row{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width:520px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 auto 30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.progress-track{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height:5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:rgba(238,240,226,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.progress-fill{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:0%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--chalk-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:width .3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.counter{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space:nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ghost-btn{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.02em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid rgba(238,240,226,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:6px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space:nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:color .15s, border-color .15s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ghost-btn:hover{ color:var(--chalk); border-color:rgba(238,240,226,0.5); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ghost-btn.active{ color:var(--chalk-yellow); border-color:var(--chalk-yellow); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---------- stage ---------- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stage{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-arrow{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:0 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:42px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height:42px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid rgba(238,240,226,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:rgba(238,240,226,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:background .15s, border-color .15s, transform .15s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-arrow:hover{ background:rgba(238,240,226,0.12); border-color:rgba(238,240,226,0.5); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-arrow:active{ transform:scale(0.93); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-wrap{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>perspective:1800px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:min(620px, 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height:430px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform-style:preserve-3d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:transform .45s cubic-bezier(.4,.2,.2,1), opacity .35s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:grab;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>touch-action:pan-y;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-user-select:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card:active{ cursor:grabbing; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card.dragging{ transition:none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card:focus-visible{ outline:2px solid var(--focus); outline-offset:6px; border-radius:var(--radius-card); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-face{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backface-visibility:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-backface-visibility:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:var(--radius-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 18px 38px -14px var(--card-shadow), 0 2px 0 var(--card-edge);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:30px 34px 28px 56px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-back{ transform:rotateY(180deg); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* punch holes + red margin line, classic index-card motif */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-face::before{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content:"";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left:22px; top:0; bottom:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--margin-red);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0.55;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-face::after{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content:"";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left:9px; top:50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:9px; height:9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:-4.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--bg-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0 -82px 0 var(--bg-deep),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>0 82px 0 var(--bg-deep);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0.85;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-tab{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top:-13px; left:50px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--bg-panel);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.06em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:5px 12px 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:4px 4px 0 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-kicker{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:10.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.12em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform:uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:6px 0 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-title{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'Fraunces', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:21px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 0 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-text{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:16.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height:1.62;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-y:auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-right:4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-text::-webkit-scrollbar{ width:6px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-text::-webkit-scrollbar-thumb{ background:var(--card-edge); border-radius:4px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-hint{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:10.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.04em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:right;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stamps{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stamp{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.03em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--stamp);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid var(--stamp);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:3px 7px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform:rotate(-2deg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0.85;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space:nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stamp:nth-child(2n){ transform:rotate(1.5deg); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.mastered-mark{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top:14px; right:18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--margin-red);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1.5px solid var(--margin-red);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:26px; height:26px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex; align-items:center; justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform:rotate(-12deg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:opacity .15s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.mastered-mark.show{ opacity:0.8; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drag-label{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top:18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:2px solid currentColor;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index:5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drag-label-right{ right:18px; color:var(--ok-green); transform:rotate(8deg); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drag-label-left{ left:18px; color:var(--margin-red); transform:rotate(-8deg); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index:6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:var(--radius-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 18px 38px -14px var(--card-shadow), 0 2px 0 var(--card-edge);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:36px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:opacity .25s ease;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end.show{ opacity:1; pointer-events:auto; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-title{ font-family:'Fraunces', serif; font-weight:700; font-size:23px; color:var(--ink); margin:0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-stats{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-dim); margin:0; line-height:1.6; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-actions{ display:flex; flex-direction:column; gap:10px; width:100%; max-width:280px; margin-top:4px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-actions button{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.02em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:12px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1.5px solid var(--ink-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:background .15s, border-color .15s, opacity .15s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-actions button:hover{ background:rgba(42,42,32,0.06); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-actions button.primary{ background:var(--stamp); border-color:var(--stamp); color:#fff8ea; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-actions button.primary:hover{ opacity:0.88; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-end-actions button:disabled{ opacity:0.4; cursor:default; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ---------- bottom controls ---------- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bottom-controls{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:26px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bottom-controls button{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.03em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:rgba(238,240,226,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid rgba(238,240,226,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:10px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:background .15s, border-color .15s, color .15s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bottom-controls button:hover{ background:rgba(238,240,226,0.14); border-color:rgba(238,240,226,0.55); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#gradeNoBtn{ border-color:rgba(168,71,59,0.6); color:#e3a99f; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#gradeNoBtn:hover{ background:rgba(168,71,59,0.16); border-color:var(--margin-red); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#gradeYesBtn{ border-color:rgba(127,174,132,0.6); color:#bcdcc0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#gradeYesBtn:hover{ background:rgba(127,174,132,0.16); border-color:var(--ok-green); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:50px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'IBM Plex Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--chalk-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity:0.6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing:0.03em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width:560px){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-wrap{ height:480px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-face{ padding:26px 20px 22px 42px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-face::before{ left:16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-face::after{ left:7px; box-shadow:0 -92px 0 var(--bg-deep), 0 92px 0 var(--bg-deep); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-arrow{ width:36px; height:36px; font-size:17px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-title{ font-size:18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-text{ font-size:15.5px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (prefers-reduced-motion: reduce){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{ transition:none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.progress-fill{ transition:none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="chalk-doodles" aria-hidden="true" id="doodles"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="page-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="eyebrow"&gt;Egzamin&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Logika II &lt;span class="amp"&gt;·&lt;/span&gt; pytania&amp;nbsp;teoretyczne&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="subtitle"&gt;19 fiszek — definicje i twierdzenia metalogiki, T1–T8&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;nav class="filters" id="filters" aria-label="Filtruj według zagadnienia"&gt;&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="status-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="counter" id="counter"&gt;1 / 19&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="progress-track" title="Opanowane w bieżącym zestawie"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="progress-fill" id="progressFill"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="ghost-btn" id="toggleUnmastered" type="button"&gt;tylko nieopanowane&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="stage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="nav-arrow" id="prevBtn" aria-label="Poprzednia fiszka"&gt;‹&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-wrap" id="cardWrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" id="card" tabindex="0" role="button" aria-pressed="false" aria-label="Fiszka — stuknij, by odwrócić; przesuń w prawo: umiem, w lewo: nie umiem"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-face card-front"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="card-tab" id="tabFront"&gt;T1.a&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="mastered-mark" id="markFront"&gt;✓&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="card-kicker" id="kickerFront"&gt;Definicja&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="card-title" id="titleFront"&gt;Teoria&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text" id="frontText"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="card-hint"&gt;stuknij, by odwrócić · przesuń, by ocenić&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-face card-back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="card-tab" id="tabBack"&gt;T1.a&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="mastered-mark" id="markBack"&gt;✓&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="card-kicker"&gt;Odpowiedź&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-text" id="backText"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="stamps" id="refsRow"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="drag-label drag-label-left" id="dragLabelLeft" aria-hidden="true"&gt;✗ NIE UMIEM&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="drag-label drag-label-right" id="dragLabelRight" aria-hidden="true"&gt;✓ UMIEM&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="session-end" id="sessionEnd"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="session-end-title"&gt;Sesja ukończona&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="session-end-stats" id="sessionEndStats"&gt;Opanowane: 0 / 0&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="session-end-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" id="repeatUnmasteredBtn" class="primary"&gt;Powtórz nieopanowane&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" id="repeatAllBtn"&gt;Powtórz wszystkie&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="nav-arrow" id="nextBtn" aria-label="Następna fiszka"&gt;›&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="bottom-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="gradeNoBtn" type="button"&gt;✗ nie umiem&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="shuffleBtn" type="button"&gt;⟲ losuj kolejność&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="gradeYesBtn" type="button"&gt;✓ umiem&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;przesuń kartę: w prawo — umiem, w lewo — nie umiem · strzałki ←/→ przeglądają · spacja odwraca · s losuje&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">(function(){</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const DATA = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T1", code:"T1.a", tag:"Definicja", title:"Teoria",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co to znaczy, że zbiór formuł X jest TEORIĄ?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"CnL(X) ⊆ X — wszystkie konsekwencje logiczne X należą już do X. Równoważnie: X = CnL(X).",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Def. 1.7","Wniosek 1.2"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T1", code:"T1.b", tag:"Definicja", title:"Sprzeczność",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co to znaczy, że zbiór formuł X jest SPRZECZNY?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Istnieje formuła A taka, że A∈CnL(X) oraz ¬A∈CnL(X) (sprzeczność syntaktyczna). Dla X będącego teorią — równoważnie: istnieje A, że A∈X i ¬A∈X.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Def. 1.5","Tw. 1.10"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T1", code:"T1.c", tag:"Definicja", title:"Zupełność",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co to znaczy, że zbiór formuł X jest ZUPEŁNY z uwagi na język J?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Dla każdego zdania A języka J: A∈CnL(X) lub ¬A∈CnL(X). X rozstrzyga każdy problem „czy A?” — pozytywnie lub negatywnie.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Def. 1.6"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T2", code:"T2.a", tag:"Zbiór", title:"Cn(∅)",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Czym jest Cn(∅)?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Cn(∅) = ∅, dokładnie. Z Def. 1.1: każdy wyraz derywacji musi należeć do X albo powstawać z wcześniejszego wyrazu ciągu. Pierwszy wyraz nie ma wcześniejszego wyrazu, więc musi należeć do X — a gdy X=∅, żaden ciąg nie może się zacząć. Stąd żadna derywacja oparta na zbiorze pustym nie istnieje.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Def. 1.1","Dygresja 1.1"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T2", code:"T2.b", tag:"Zbiór", title:"CnL(∅)",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Czym jest CnL(∅)?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"CnL(∅) = Cn(∅∪A_rp) = Cn(A_rp). Ponieważ Cn(A_rp) = T_rp, otrzymujemy CnL(∅) = T_rp — zbiór wszystkich tez KRP.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Def. 1.3","Tw. 1.7"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T2", code:"T2.c", tag:"Zbiór", title:"{A: A∈Cn(∅)}",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Czym jest zbiór {A: A∈Cn(∅)}?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"To po prostu inny zapis tego samego zbioru — {A: A∈Cn(∅)} = Cn(∅). Notacja „zbioru wyznaczonego przez warunek” nie zmienia jego zawartości.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:[]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T2", code:"T2.d", tag:"Zbiór", title:"{A: A∈CnL(∅)}",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Czym jest zbiór {A: A∈CnL(∅)}?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Analogicznie: {A: A∈CnL(∅)} = CnL(∅) = T_rp — zbiór wszystkich tez KRP, zapisany w notacji warunkowej.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["T_rp"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T3", code:"T3.a", tag:"Twierdzenie", title:"Adekwatność",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co głosi twierdzenie o ADEKWATNOŚCI KRP względem semantyki teoriomodelowej?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Każda teza KRP jest tautologią. System dowodowy KRP jest „poprawny” (sound) — nie dowodzi niczego, co nie byłoby prawdziwe przy każdej interpretacji.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 6.3"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T3", code:"T3.b", tag:"Twierdzenie", title:"Pełność",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co głosi twierdzenie o PEŁNOŚCI KRP względem semantyki teoriomodelowej?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Każda tautologia jest tezą KRP. System KRP jest „pełny” (complete) — wszystko, co semantycznie prawdziwe, da się dowieść syntaktycznie. Tw. 8.5 łączy oba kierunki w pełną równoważność.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 8.4","Tw. 8.5"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T3", code:"T3.c", tag:"Twierdzenie", title:"Twierdzenie Gödla",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co głosi TWIERDZENIE GÖDLA o istnieniu modelu?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Każdy syntaktycznie niesprzeczny zbiór formuł posiada model przeliczalny (uniwersum równoliczne z ℕ). Gödel, 1930 r. Standardowy dowód metodą Henkina: rozszerzenie języka o nowe stałe i budowa interpretacji na termach domkniętych.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 8.3","Gödel, 1930"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T4", code:"T4.a", tag:"Własność", title:"Monotoniczność",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co znaczy, że relacja WYNIKANIA LOGICZNEGO jest MONOTONICZNA?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Jeśli Y⊨A oraz Y⊆X, to X⊨A. Dodanie nowych przesłanek nie niszczy wynikania — to, co wynika z mniejszego zbioru, wynika też z każdego jego nadzbioru.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 7.3"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T4", code:"T4.b", tag:"Własność", title:"Finitystyczność",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co znaczy, że relacja WYNIKANIA LOGICZNEGO jest FINITYSTYCZNA?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"X⊨A wtw istnieje skończony podzbiór Y⊆X taki, że Y⊨A. Z nieskończonego zbioru przesłanek nie wynika nic więcej niż z pewnego jego skończonego fragmentu.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 7.4"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T4", code:"T4.c", tag:"Własność", title:"Dziedziczenie prawdziwości",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co znaczy, że reguły inferencyjne KRP gwarantują „dziedziczenie prawdziwości”?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Zastosowanie pierwotnej reguły KRP do formuł prawdziwych przy interpretacji M daje wniosek również prawdziwy przy M. Jeśli wszystkie przesłanki derywacji są prawdziwe przy M, to i jej wniosek jest prawdziwy przy M.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Lematy 6.1–6.2","Tw. 6.5","Wn. 6.1","Tw. 6.6"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T5", code:"T5", tag:"Pytanie", title:"Tezy KRP=",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Czy istnieją tezy KRP= (z identycznością), które NIE są tautologiami KRP?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"TAK. Tezy KRP= to dokładnie =tautologie — prawdziwe przy interpretacjach z absolutnym pojęciem identyczności. Tautologie KRP muszą być prawdziwe przy KAŻDEJ interpretacji, również bez identyczności absolutnej. Przykład: ∀x(x=x) jest =tautologią, ale nie tautologią KRP — istnieje interpretacja, w której „=” oznacza inną relację (kongruencję).",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Def. 9.3","Tw. 9.1"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T6", code:"T6", tag:"Twierdzenie", title:"CnL i prawda",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co znaczy, że operacja CnL „nie wyprowadza poza zbiór formuł prawdziwych” przy danej interpretacji?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Jeśli A∈CnL(X) oraz X⊆Vr(M), to A∈Vr(M). Wyprowadzając A z prawd przy M, otrzymujemy znów prawdę przy M. Uwaga: to implikacja warunkowa — nie zakłada, że X faktycznie składa się z prawd.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 6.6"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T7", code:"T7", tag:"Warunek", title:"Zdanie a funkcja zdaniowa",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Jaki warunek musi spełniać A, by „A prawdziwa przy M” było równoważne „istnieje M-wartościowanie spełniające A”?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"A musi być ZDANIEM, czyli formułą bez zmiennych wolnych. Dla zdań: M⊨A wtw istnieje wartościowanie s takie, że M⊨A[s]. Dla funkcji zdaniowych równoważność nie zachodzi — prawdziwość wymaga KAŻDEGO wartościowania, a spełnialność tylko PEWNEGO.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 4.4"]},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T8", code:"T8.a", tag:"Porównanie", title:"Teza vs tautologia",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co łączy, a co różni pojęcia: TEZA KRP i TAUTOLOGIA KRP?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Łączy: ten sam zakres — dzięki adekwatności i pełności obejmują dokładnie te same formuły. Różni: „teza” to pojęcie syntaktyczne (istnieje dowód w oparciu o aksjomaty i reguły KRP), „tautologia” to pojęcie semantyczne (formuła prawdziwa przy każdej interpretacji).",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 8.5","Def. 5.1"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T8", code:"T8.b", tag:"Porównanie", title:"Konsekwencja vs wynikanie",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co łączy, a co różni pojęcia: KONSEKWENCJA LOGICZNA i WYNIKANIE LOGICZNE?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Łączy: ten sam zakres — X⊨A wtw A∈CnL(X). Różni: „konsekwencja” (A∈CnL(X)) to pojęcie syntaktyczne — istnieje derywacja oparta na X i aksjomatach KRP. „Wynikanie” (X⊨A) to pojęcie semantyczne — dla każdej interpretacji, jeśli X jest prawdziwy, to A też.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 8.7","Def. 1.3","Def. 7.1"]},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{section:"T8", code:"T8.c", tag:"Porównanie", title:"Niesprzeczność synt. vs sem.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>front:"Co łączy, a co różni pojęcia: SYNTAKTYCZNIE i SEMANTYCZNIE niesprzeczny zbiór formuł?",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>back:"Łączy: ten sam zakres — dzięki twierdzeniu Gödla o istnieniu modelu obejmują te same zbiory. Różni: syntaktyczna niesprzeczność — nie istnieje A z A∈CnL(X) i ¬A∈CnL(X). Semantyczna niesprzeczność — istnieje model M, przy którym wszystkie formuły z X są jednocześnie prawdziwe.",</p>
+<p class="p1"><span class="Apple-converted-space">     </span>refs:["Tw. 8.8","Def. 1.5","Def. 7.2"]},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const SECTION_LABELS = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>T1:"T1 · Teorie", T2:"T2 · Operacje Cn", T3:"T3 · Twierdzenia",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>T4:"T4 · Wynikanie", T5:"T5 · Identyczność", T6:"T6 · Prawda",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>T7:"T7 · Zdania", T8:"T8 · Pojęcia"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const SECTION_ORDER = ["T1","T2","T3","T4","T5","T6","T7","T8"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>DATA.forEach((d,i)=&gt;{ d.id = i; });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const STORAGE_KEY = "logikaII-fiszki-mastered";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let mastered = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(raw) mastered = new Set(JSON.parse(raw));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){ /* localStorage unavailable, continue without persistence */ }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function saveMastered(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try{ localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered])); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>catch(e){ /* ignore */ }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentFilter = "ALL";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let onlyUnmastered = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let deck = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let index = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let flipped = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function buildDeck(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>deck = DATA.filter(d=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(currentFilter !== "ALL" &amp;&amp; d.section !== currentFilter) return false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(onlyUnmastered &amp;&amp; mastered.has(d.id)) return false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(index &gt;= deck.length) index = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function shuffleDeck(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i = deck.length-1; i&gt;0; i--){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const j = Math.floor(Math.random()*(i+1));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>[deck[i], deck[j]] = [deck[j], deck[i]];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flipped = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- DOM refs ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cardEl = document.getElementById("card");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tabFront = document.getElementById("tabFront");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tabBack = document.getElementById("tabBack");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const kickerFront = document.getElementById("kickerFront");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const titleFront = document.getElementById("titleFront");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const frontText = document.getElementById("frontText");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const backText = document.getElementById("backText");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const refsRow = document.getElementById("refsRow");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const markFront = document.getElementById("markFront");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const markBack = document.getElementById("markBack");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const counterEl = document.getElementById("counter");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const progressFill = document.getElementById("progressFill");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const filtersEl = document.getElementById("filters");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const toggleUnmasteredBtn = document.getElementById("toggleUnmastered");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const prevBtn = document.getElementById("prevBtn");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nextBtn = document.getElementById("nextBtn");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dragLabelLeft = document.getElementById("dragLabelLeft");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dragLabelRight = document.getElementById("dragLabelRight");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sessionEndEl = document.getElementById("sessionEnd");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sessionEndStats = document.getElementById("sessionEndStats");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const repeatUnmasteredBtn = document.getElementById("repeatUnmasteredBtn");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const repeatAllBtn = document.getElementById("repeatAllBtn");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function render(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(deck.length === 0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>titleFront.textContent = "Brak fiszek";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>kickerFront.textContent = "—";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tabFront.textContent = tabBack.textContent = "—";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>frontText.textContent = "W tym zestawie nie ma już nieopanowanych fiszek. Świetna robota!";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backText.textContent = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>refsRow.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>counterEl.textContent = "0 / 0";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>progressFill.style.width = "0%";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>markFront.classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>markBack.classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d = deck[index];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tabFront.textContent = d.code;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tabBack.textContent = d.code;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>kickerFront.textContent = d.tag;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>titleFront.textContent = d.title;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>frontText.textContent = d.front;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backText.textContent = d.back;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>refsRow.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.refs.forEach(r=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const s = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>s.className = "stamp";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>s.textContent = r;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>refsRow.appendChild(s);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const isMastered = mastered.has(d.id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>markFront.classList.toggle("show", isMastered);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>markBack.classList.toggle("show", isMastered);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.setAttribute("aria-pressed", String(flipped));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>counterEl.textContent = (index+1) + " / " + deck.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const masteredInDeck = deck.filter(c=&gt;mastered.has(c.id)).length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>progressFill.style.width = (masteredInDeck/deck.length*100) + "%";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- card transform: combines drag offset + flip ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function applyTransform(dx, animate){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.classList.toggle("dragging", !animate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rotZ = Math.max(-18, Math.min(18, dx/14));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const flipDeg = flipped ? 180 : 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.transform = "translateX(" + dx + "px) rotateZ(" + rotZ + "deg) rotateY(" + flipDeg + "deg)";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateDragLabels(dx){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const t = Math.min(Math.abs(dx)/90, 1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragLabelRight.style.opacity = dx &gt; 0 ? String(t) : "0";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragLabelLeft.style.opacity = dx &lt; 0 ? String(t) : "0";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function resetCardPosition(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.transition = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.classList.remove("dragging");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.opacity = "1";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>applyTransform(0, false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateDragLabels(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>void cardEl.offsetWidth; // force reflow so future transitions start clean</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function goTo(newIndex){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(deck.length === 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = ((newIndex % deck.length) + deck.length) % deck.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flipped = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function flipCard(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(deck.length === 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flipped = !flipped;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>applyTransform(0, true);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- grading: swipe, buttons, or arrow keys all funnel here ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let isAnimatingOut = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function triggerGrade(known){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(deck.length === 0 || isAnimatingOut || sessionEndEl.classList.contains("show")) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>commitGrade(known);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function commitGrade(known){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>isAnimatingOut = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = deck[index];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(known) mastered.add(card.id); else mastered.delete(card.id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveMastered();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const flyX = known ? 900 : -900;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rotZ = known ? 22 : -22;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const flipDeg = flipped ? 180 : 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.classList.remove("dragging");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.transition = "transform .4s cubic-bezier(.4,0,.6,1), opacity .35s ease";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.transform = "translateX(" + flyX + "px) rotateZ(" + rotZ + "deg) rotateY(" + flipDeg + "deg)";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.opacity = "0";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateDragLabels(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>isAnimatingOut = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flipped = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(index &gt;= deck.length - 1){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openSessionEnd();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>index++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 380);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- pointer-based swipe gesture ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let pointerActive = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let activePointerId = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let startX = 0, startY = 0, dragDX = 0, hasMoved = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const SWIPE_THRESHOLD = 90;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function onPointerDown(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(deck.length === 0 || isAnimatingOut || sessionEndEl.classList.contains("show")) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointerActive = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hasMoved = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragDX = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startX = e.clientX;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startY = e.clientY;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>activePointerId = e.pointerId;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try{ cardEl.setPointerCapture(activePointerId); }catch(err){}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cardEl.style.transition = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function onPointerMove(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!pointerActive || e.pointerId !== activePointerId) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dx = e.clientX - startX;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dy = e.clientY - startY;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(Math.abs(dx) &gt; 6 || Math.abs(dy) &gt; 6) hasMoved = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(Math.abs(dx) &lt;= Math.abs(dy) * 1.4) return; // mostly vertical — let the page scroll</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragDX = dx;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>applyTransform(dragDX, false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateDragLabels(dragDX);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function onPointerUp(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!pointerActive || e.pointerId !== activePointerId) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointerActive = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try{ cardEl.releasePointerCapture(activePointerId); }catch(err){}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!hasMoved){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flipCard();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dragDX &gt; SWIPE_THRESHOLD){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>commitGrade(true);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(dragDX &lt; -SWIPE_THRESHOLD){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>commitGrade(false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cardEl.style.transition = "transform .35s cubic-bezier(.4,.2,.2,1)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragDX = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>cardEl.addEventListener("pointerdown", onPointerDown);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cardEl.addEventListener("pointermove", onPointerMove);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cardEl.addEventListener("pointerup", onPointerUp);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cardEl.addEventListener("pointercancel", onPointerUp);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cardEl.addEventListener("keydown", e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(e.code === "Space" || e.code === "Enter"){ e.preventDefault(); flipCard(); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- session-end overlay ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function openSessionEnd(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const total = deck.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const masteredCount = deck.filter(c=&gt;mastered.has(c.id)).length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const remaining = total - masteredCount;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sessionEndStats.textContent = remaining &gt; 0</p>
+<p class="p1"><span class="Apple-converted-space">      </span>? "Opanowane: " + masteredCount + " / " + total + " · do powtórki: " + remaining</p>
+<p class="p1"><span class="Apple-converted-space">      </span>: "Wszystkie " + total + " fiszki opanowane! 🎉";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>repeatUnmasteredBtn.disabled = remaining === 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>repeatUnmasteredBtn.textContent = remaining &gt; 0</p>
+<p class="p1"><span class="Apple-converted-space">      </span>? "Powtórz nieopanowane (" + remaining + ")"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>: "Brak do powtórki";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>repeatAllBtn.textContent = "Powtórz wszystkie (" + total + ")";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sessionEndEl.classList.add("show");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prevBtn.style.visibility = "hidden";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextBtn.style.visibility = "hidden";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function closeSessionEnd(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sessionEndEl.classList.remove("show");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>prevBtn.style.visibility = "visible";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextBtn.style.visibility = "visible";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function restartSession(onlyUnmasteredFlag){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>onlyUnmastered = onlyUnmasteredFlag;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toggleUnmasteredBtn.classList.toggle("active", onlyUnmastered);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>buildDeck();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flipped = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>closeSessionEnd();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>repeatUnmasteredBtn.addEventListener("click", ()=&gt;restartSession(true));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>repeatAllBtn.addEventListener("click", ()=&gt;restartSession(false));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- filters ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function buildFilters(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>filtersEl.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const allChip = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allChip.className = "chip active";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allChip.type = "button";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allChip.innerHTML = "Wszystkie &lt;span class='count'&gt;(" + DATA.length + ")&lt;/span&gt;";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>allChip.addEventListener("click", ()=&gt;selectFilter("ALL", allChip));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>filtersEl.appendChild(allChip);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>SECTION_ORDER.forEach(sec=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const count = DATA.filter(d=&gt;d.section===sec).length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const chip = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.className = "chip";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.type = "button";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.innerHTML = SECTION_LABELS[sec] + " &lt;span class='count'&gt;(" + count + ")&lt;/span&gt;";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.addEventListener("click", ()=&gt;selectFilter(sec, chip));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>filtersEl.appendChild(chip);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function selectFilter(sec, chipEl){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentFilter = sec;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[...filtersEl.children].forEach(c=&gt;c.classList.remove("active"));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chipEl.classList.add("active");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>buildDeck();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flipped = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>closeSessionEnd();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- controls ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prevBtn.addEventListener("click", ()=&gt;goTo(index-1));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nextBtn.addEventListener("click", ()=&gt;goTo(index+1));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("shuffleBtn").addEventListener("click", ()=&gt;{ closeSessionEnd(); shuffleDeck(); });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("gradeYesBtn").addEventListener("click", ()=&gt;triggerGrade(true));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("gradeNoBtn").addEventListener("click", ()=&gt;triggerGrade(false));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>toggleUnmasteredBtn.addEventListener("click", ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>onlyUnmastered = !onlyUnmastered;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toggleUnmasteredBtn.classList.toggle("active", onlyUnmastered);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>buildDeck();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>index = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flipped = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>closeSessionEnd();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.addEventListener("keydown", e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(e.target === cardEl) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(e.key === "ArrowRight"){ goTo(index+1); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(e.key === "ArrowLeft"){ goTo(index-1); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(e.key === "s" || e.key === "S"){ closeSessionEnd(); shuffleDeck(); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- background doodles ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function buildDoodles(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const symbols = ["⊨","∀","∃","¬","∈","⊆","→","Cn","⊢","="];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const host = document.getElementById("doodles");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>symbols.forEach(sym=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.createElement("span");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.textContent = sym;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.style.left = (Math.random()*92 + 2) + "%";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.style.top = (Math.random()*92 + 2) + "%";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.style.fontSize = (Math.random()*60 + 40) + "px";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.style.transform = "rotate(" + (Math.random()*40 - 20) + "deg)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>host.appendChild(el);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ---------- init ----------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>buildFilters();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>buildDeck();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>buildDoodles();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resetCardPosition();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p2"><br></p>
+<p class="p1">})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
